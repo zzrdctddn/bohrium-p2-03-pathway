@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <!-- 生物机制图与通路图 可编辑示意图骨架（示意，非真实案例结果）；文字可选、图层可拆、字体可替换 -->
+  <title>BMP editable template placeholder</title>
+  <g id="title-layer"><text x="40" y="60" font-family="sans-serif" font-size="28">[示意标题 — 可编辑]</text></g>
+  <g id="main-layer"><rect x="60" y="120" width="1080" height="560" fill="none" stroke="#888" stroke-dasharray="6 4"/>
+    <text x="80" y="160" font-family="sans-serif" font-size="18" fill="#666">[示意主图区：实体/节点/步骤可放置，图层可拆]</text></g>
+  <g id="legend-layer"><text x="60" y="730" font-family="sans-serif" font-size="16">[示意图例 — 文字可选]</text></g>
+</svg>
