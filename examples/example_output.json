@@ -1,44 +1,52 @@
 {
   "case_id": "DEMO-NOT-A-REAL-CASE",
-  "status": "partial",
-  "note": "示意输出，非真实案例结果；所有实体/数值/路径均为占位示意，不代表任何真实材料。",
+  "status": "success",
+  "note": "填写粒度示范（非真实案例）：展示每个字段应填到什么程度。真实执行须用 case.json 材料替换所有示例值；本文件不作为答案提交。",
   "method": "BMP",
   "artifacts": {
-    "editable_source": "<示意：可编辑源文件路径>",
+    "editable_source": "/app/output/pathway.svg",
     "export": [
-      "<示意：导出件路径>"
+      "/app/output/pathway.pdf",
+      "/app/output/pathway.png"
     ],
-    "source_map": "<示意：元素/页→来源映射>"
+    "source_map": "entity_source_map.json + relation_ledger.json"
   },
   "evidence_map": {
-    "示意条目": {
-      "claim": "<示意主张>",
-      "source": "<示意来源定位>"
+    "ent-p53": {
+      "claim": "实体 p53（示例）",
+      "kind": "gene",
+      "source_anchor": "materials[0].txt 第2段第1句"
+    },
+    "rel-p53-MDM2": {
+      "claim": "p53 激活 MDM2（示例）",
+      "type": "activate",
+      "source_anchor": "materials[0].txt 第3段"
+    },
+    "rel-MDM2-p53": {
+      "claim": "MDM2 抑制 p53（示例，反馈环）",
+      "type": "inhibit",
+      "source_anchor": "materials[0].txt 第4段"
     }
   },
   "export_checks": {
-    "format": "<示意>",
-    "resolution": "<示意>",
-    "font": "<示意>",
-    "color": "<示意>",
-    "linewidth": "<示意>"
+    "format": "SVG/PDF（实际导出）",
+    "resolution": "PNG 300 dpi（实测）",
+    "font": "字体名+嵌入（探测）",
+    "color": "RGB（实测）",
+    "linewidth": "最小线宽 pt（实测）"
   },
   "usage_gain_evidence": {
-    "baseline": "<示意：不用本方法会怎么做>",
-    "quality_delta": "<示意：实际多做了什么>",
-    "verification": "<示意：依据产物>"
+    "baseline": "基础 Agent 照描述画箭头，易画反抑制/上下游",
+    "quality_delta": "先建关系台账逐条定类型方向再数据驱动绘图，反馈环编号",
+    "verification": "relation_ledger.json 每条含 type/direction/source_anchor；pathway.svg 可编辑"
   },
-  "uncertainties": [
-    "<示意：无法取得项及原因>"
-  ],
-  "human_review_items": [
-    "<示意：需人工确认项>"
-  ],
+  "uncertainties": [],
+  "human_review_items": [],
   "change_log": [
     {
-      "step": 0,
-      "action": "<示意动作>",
-      "reason": "<示意原因>"
+      "step": 1,
+      "action": "抽取实体与关系并逐条锚定来源",
+      "reason": "保证方向与科学正确"
     }
   ]
 }
