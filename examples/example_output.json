@@ -9,7 +9,9 @@
       "/app/output/pathway.pdf",
       "/app/output/pathway.png"
     ],
-    "source_map": "entity_source_map.json + relation_ledger.json"
+    "source_map": "entity_source_map.json + relation_ledger.json",
+    "build_report": "build_report.json（构建器产物清单：ok/元素数/图层数/missing_source_anchor）",
+    "spec": "spec.json（填入真实材料内容后交给构建器）"
   },
   "evidence_map": {
     "ent-p53": {
