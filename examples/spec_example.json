@@ -1,55 +1,35 @@
 {
   "mode": "svg",
   "case_id": "DEMO-NOT-A-REAL-CASE",
-  "title": "示例：p53 介导的 DNA 损伤应答（演示值，非真实案例）",
-  "canvas": {
-    "width": 900,
-    "height": 520
-  },
+  "title": "示例：信号通路（演示值，非真实案例）",
   "elements": [
     {
       "id": "e1",
-      "label": "DNA damage",
+      "label": "stimulus",
       "kind": "stimulus",
-      "x": 40,
-      "y": 210,
-      "w": 150,
-      "h": 50,
       "group": "input",
-      "source_anchor": "materials[0].txt 第1段"
+      "source_anchor": "materials[0].txt para1"
     },
     {
       "id": "e2",
-      "label": "p53",
+      "label": "protein A",
       "kind": "gene",
-      "x": 260,
-      "y": 210,
-      "w": 140,
-      "h": 50,
       "group": "core",
-      "source_anchor": "materials[0].txt 第2段 Fig1A"
+      "source_anchor": "materials[0].txt para2 Fig1A"
     },
     {
       "id": "e3",
-      "label": "p21",
+      "label": "target B",
       "kind": "gene",
-      "x": 540,
-      "y": 130,
-      "w": 140,
-      "h": 50,
       "group": "output",
-      "source_anchor": "materials[0].txt 第2段 Fig1B"
+      "source_anchor": "materials[0].txt para2 Fig1B"
     },
     {
       "id": "e4",
-      "label": "apoptosis",
+      "label": "response",
       "kind": "process",
-      "x": 540,
-      "y": 300,
-      "w": 140,
-      "h": 50,
       "group": "output",
-      "source_anchor": "materials[0].txt 第3段"
+      "source_anchor": "materials[0].txt para3"
     }
   ],
   "relations": [
@@ -58,21 +38,21 @@
       "to": "e2",
       "type": "activate",
       "label": "induce",
-      "source_anchor": "materials[0].txt 第2段"
+      "source_anchor": "materials[0].txt para2"
     },
     {
       "from": "e2",
       "to": "e3",
       "type": "activate",
       "label": "transactivate",
-      "source_anchor": "materials[0].txt 第2段 Fig1B"
+      "source_anchor": "materials[0].txt para2 Fig1B"
     },
     {
       "from": "e2",
       "to": "e4",
       "type": "inhibit",
       "label": "repress",
-      "source_anchor": "materials[0].txt 第3段"
+      "source_anchor": "materials[0].txt para3"
     }
   ],
   "legend": [
