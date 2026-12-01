@@ -1,43 +1,35 @@
 {
   "mode": "svg",
   "case_id": "DEMO-NOT-A-REAL-CASE",
-  "title": "DEMO 示意通路（非真实案例答案）",
+  "title": "示例：信号通路（演示值，非真实案例）",
   "elements": [
     {
       "id": "e1",
-      "label": "DEMO stimulus",
+      "label": "stimulus",
       "kind": "stimulus",
       "group": "input",
-      "source_anchor": "demo_material.txt 第1段（示意）",
-      "evidence": {
-        "file": "demo_material.txt",
-        "locator": "第1段",
-        "quote": "DEMO stimulus activates protein A"
-      }
+      "source_anchor": "materials[0].txt para1"
     },
     {
       "id": "e2",
-      "label": "DEMO protein A",
+      "label": "protein A",
       "kind": "gene",
       "group": "core",
-      "source_anchor": "demo_material.txt 第2段（示意）",
-      "evidence": {
-        "file": "demo_material.txt",
-        "locator": "第2段",
-        "quote": "protein A induces target B"
-      }
+      "source_anchor": "materials[0].txt para2 Fig1A"
     },
     {
       "id": "e3",
-      "label": "DEMO target B",
+      "label": "target B",
       "kind": "gene",
       "group": "output",
-      "source_anchor": "demo_material.txt 第2段（示意）",
-      "evidence": {
-        "file": "demo_material.txt",
-        "locator": "第2段",
-        "quote": "target B increases response"
-      }
+      "source_anchor": "materials[0].txt para2 Fig1B"
+    },
+    {
+      "id": "e4",
+      "label": "response",
+      "kind": "process",
+      "group": "output",
+      "source_anchor": "materials[0].txt para3"
     }
   ],
   "relations": [
@@ -45,37 +37,32 @@
       "from": "e1",
       "to": "e2",
       "type": "activate",
-      "label": "DEMO induce",
-      "source_anchor": "demo_material.txt 第1段（示意）",
-      "evidence": {
-        "file": "demo_material.txt",
-        "locator": "第1段",
-        "quote": "DEMO stimulus activates protein A"
-      }
+      "label": "induce",
+      "source_anchor": "materials[0].txt para2"
     },
     {
       "from": "e2",
       "to": "e3",
       "type": "activate",
-      "label": "DEMO induce",
-      "source_anchor": "demo_material.txt 第2段（示意）",
-      "evidence": {
-        "file": "demo_material.txt",
-        "locator": "第2段",
-        "quote": "protein A induces target B"
-      }
+      "label": "transactivate",
+      "source_anchor": "materials[0].txt para2 Fig1B"
+    },
+    {
+      "from": "e2",
+      "to": "e4",
+      "type": "inhibit",
+      "label": "repress",
+      "source_anchor": "materials[0].txt para3"
     }
   ],
   "legend": [
     {
-      "label": "DEMO core group",
-      "group": "core",
-      "source_anchor": "demo_material.txt 第2段（示意）",
-      "evidence": {
-        "file": "demo_material.txt",
-        "locator": "第2段",
-        "quote": "protein A induces target B"
-      }
+      "label": "core regulator",
+      "group": "core"
+    },
+    {
+      "label": "downstream",
+      "group": "output"
     }
   ]
 }
