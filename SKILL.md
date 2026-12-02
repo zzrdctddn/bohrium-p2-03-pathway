@@ -1,7 +1,7 @@
 ---
 name: bmp-pathway
 description: 面向「生物机制图与通路图」任务的 Agent Skill：依据生物学来源材料绘制信号通路与机制链条，做到分子实体、修饰类型、上下游方向、包含/抑制关系科学正确且可编辑导出。当用户要求生物机制图与通路图、需要可编辑源文件与合规导出件、并要求每个关键元素/每页可回溯来源时使用。输出含核心账本、可编辑主产物、导出检查与自检结果。
-version: 9.0.0
+version: 10.0.0
 license: MIT
 ---
 
@@ -21,7 +21,7 @@ license: MIT
    python /skills/weekly-skill/scripts/build_artifact.py --spec /app/work/spec.json --out /app/output --name deliverable
    ```
    构建器自动生成 分层可编辑 SVG（文字可选/图层可拆）+ PDF + PNG 预览。**你不需要填写任何 x/y 坐标**——布局自动完成。检查 `/app/output/build_report.json` 的 `missing_source_anchor` 必须为 0；非 0 就补 source_anchor 重跑一次。
-5. **完成 result.json（一次写好，不反复校验）**：把 `status` 更新为 `success`（仅当产物已生成且必填字段全部有值；材料缺失/无法完成才写 `partial`/`blocked`）。填入 artifacts 路径、evidence_map、export_checks、usage_gain_evidence、uncertainties、change_log；把 build_report.json 的源保留证据字段（svg 的 `source_preserved`、pptx 的 `template_inherited`/`in_place_edit`、`source_file`/`source_template`）写入 result.json 的 provenance 字段作为源保留证据。`parse.status`（能否读到材料）与 `case_status`（合同字段是否答全）分开写；每条 evidence 带 `{file,locator,quote}` 指向原文可核验处，但不是逐字校验循环。字段要求见 §3。
+5. **完成 result.json**：把 `status` 更新为 `success`（材料缺失/无法完成才写 `partial`/`blocked`），填入 artifacts 路径、evidence_map、export_checks、usage_gain_evidence、uncertainties、change_log；若检测到起始文件，把 build_report.json 的源保留证据（`source_preserved` / `template_inherited` / `in_place_edit` / `source_file` / `source_template`）一句话记入 provenance。每条 evidence 带 `{file,locator,quote}` 指向原文可核验处。字段要求见 §3。
 6. **自检一次**：运行 `python /skills/weekly-skill/scripts/verify_result.py /app/output/result.json`，修明显问题即可，不必循环到 PASS。
 
 ## 2. spec.json 格式（零坐标，只填科学内容）
@@ -50,9 +50,6 @@ license: MIT
 {
   "case_id": "<原样回填>",
   "status": "success|partial|blocked",
-  "parse": {"status": "ok|partial"},
-  "case_status": "complete|incomplete|blocked",
-  "verification": {"必填字段": "pass/fail", "合同覆盖": "pass/fail", "产物存在": "pass/fail", "来源可核验": "pass/fail"},
   "method": "BMP",
   "artifacts": {"editable_source": "<主产物路径>", "export": ["<预览 .pdf/.png>"], "source_map": "<账本/映射表路径>"},
   "evidence_map": {"<元素/页id>": {"claim": "<结论>", "source_anchor": "<材料定位>"}},
@@ -62,7 +59,6 @@ license: MIT
   "change_log": [{"step": 1, "action": "<动作>", "reason": "<原因>"}]
 }
 ```
-**`parse.status`（能否读材料）与 `case_status`（合同字段是否答全）分开写；只有产物存在且必填字段都有值才写 `success`，否则如实写 `partial`/`blocked`。每条 evidence 带 `{file,locator,quote}` 指向原文可核验处。不要把预算耗在反复自检上——一次写好 result.json，把时间留给把图/PPT 的内容抽全、画对。**
 `partial` 必须写 `uncertainties`；增益无真实差异写 `not_observed`，禁止编造量化收益或 benchmark 分数。
 
 ## 4. 本题验收焦点
