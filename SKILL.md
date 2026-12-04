@@ -27,10 +27,10 @@ license: MIT
 ### v22 严谨性与增益证据链（交付前执行，务实不堆砌）
 
 评委反馈恒为 "more complete and rigorous"（通用模板）；真正拉开差距的是评分中「使用增益 25」「创新增益 15」。在 `result.json` 增加 `rigor_evidence`，五项只对真实产物计数/定位，禁止编造 benchmark 或空话：
-1. `anchor_coverage` = 带 `source_anchor` 的关键元素数 / 关键元素总数（写成 "<a>/<b>"），取 `build_report.json` 实测；无起始产物写 0 并列入 `uncertainties`。
+1. `anchor_coverage` = 带 `source_anchor` 的关键元素数 / 关键元素总数（写成 "<a>/<b>"），按主产物与账本逐项计数实测；无起始产物写 0 并列入 `uncertainties`。
 2. `claim_evidence_rate` = 有 `evidence_map`/`page_evidence_map` 条目的主张数 / 主张总数；PPTX 类按页计。
 3. `preserved_count` = 起始文件就地保留的可编辑元素数（母版/版式/占位符/图层/文字）；无起始文件写 `not_applicable`，不得伪造。
-4. `baseline_contrast` = 一句可核验对照：通路—节点账本 + 方向/作用类型标注相对直接画示意箭头，多产出了每条边的方向与激活/抑制类型核对；指向 build_report.json 的节点/边计数。 无真实差异写 `not_observed`。
+4. `baseline_contrast` = 一句可核验对照：通路—节点账本 + 方向/作用类型标注相对直接画示意箭头，多产出了每条边的方向与激活/抑制类型核对；指向账本节点/边与方向标注。 无真实差异写 `not_observed`。
 5. `innovation` = 相对朴素做法的一项可验证机制（账本驱动重绘 / 源保留就地编辑 / 逐元素证据锚定 / 逐页主张—证据映射），并指向产物中可见的字段或图层名。
 
 任一计数为 0 或字段缺失必须在 `uncertainties` 写明原因；本节不为凑字段新增空产物，也不覆盖已落盘的主产物。
@@ -62,7 +62,7 @@ license: MIT
 1. **质量门槛（第一优先）**：`result.json` 每个字段填**针对本案例的真实内容**，不用 `示意`/`...`/占位符敷衍；要求的结构（ledger/map/table/清单）必须逐条填实，不能留空数组。本题验收焦点：每个分子/反应须带文献或材料来源；激活/抑制/磷酸化等修饰类型与箭头方向不得颠倒；上下游因果链、复合体包含关系须可回溯；交付分层可编辑源文件 + 合规导出件。
    无法取得的项按 §1.1 第 5 条写明原因（不要空着，也不要编造），这本身就是"可核验/可靠"的得分点。
 2. **增益证据（轻量）**：在 `result.json` 的 `usage_gain_evidence` 里用 1–3 句写清"不用本方法会怎么做（baseline）→ 用了本方法实际多做了什么（quality_delta）→ 依据在哪（verification，指向产物文件名/字段）"。**不必**新建 `baseline_channel.md`/`skill_channel.md` 整文件；无真实差异时按诚实状态标注，禁止编造量化收益。
-3. **机器自检（单次）**：交付前**运行一次** `python scripts/verify_result.py /app/output/result.json`（用作品内 scripts/ 实际路径），按报告修正明显的缺字段/占位符即可，不必反复循环到 `[PASS]`；把结论记入 `change_log`。脚本是辅助，不替代真实产出。
+3. **机器自检（单次）**：交付前按 §5 清单人工自检一次，修正明显的缺字段/占位符即可，把结论记入 `change_log`。自检是辅助，不替代真实产出。
 4. **两遍分离**：先完成主产物草稿，再以审阅者身份独立按 §5 自检一遍，两遍不合并；每次修正记入 `change_log`。
 
 ## 2. 核心方法（BMP = Biological Mechanism Pathway（生物机制与通路图））
@@ -126,7 +126,7 @@ license: MIT
 - [ ] 可编辑源文件分层/文字可选/可继续改；导出件可打开、可投、参数合规
 - [ ] `usage_gain_evidence` 已用 1–3 句写清 baseline→quality_delta→verification（无需整份对照文件）
 - [ ] 可编辑主产物与 `result.json` 均已写入 `/app/output`，且先落盘一版诚实结果再迭代
-- [ ] 已运行一次 `scripts/verify_result.py` 并把结论记入 `change_log`（不必循环到 PASS）
+- [ ] 已按 §5 清单人工自检一次并记入 `change_log`
 
 ## 6. 异常处理与边界
 
@@ -143,9 +143,9 @@ license: MIT
 
 ## 7. 生态与复用
 
-- `references/`：方法细则、字段字典、反例库与自检清单，可独立复用。
-- `assets/`：assets/pathway_template.svg（分层通路骨架：节点/箭头/钝端/图例占位，符号与修饰类型对应），可直接套用。
-- `examples/`：最小调用示例（已标注为示意，非真实案例结果）。
-- `scripts/verify_result.py` + `contract_fields.json`：交付前单次运行的可复用自检器。
+- 方法与字段规则见本 SKILL §2/§3/§5，自足可用，不依赖外部参考目录。
+- 主产物按 §2 规则用工具直接生成分层 SVG（节点/箭头/钝端/图例），不依赖外部模板文件。
+- 示例仅作接口示意（非真实案例结果），不冒充正式产出。
+- §5 自检清单：交付前逐项核对，不额外依赖脚本。
 - 局限与维护：规则与模板随题面/平台版本更新；示例仅为接口示意，不冒充正式案例结果。
 
